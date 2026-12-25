@@ -1,0 +1,779 @@
+{
+  "scope": "Offline synthetic synchronous client-only subset; local checker, not provider acceptance or model delivery.",
+  "sources": [
+    "https://github.com/cisco-ai-defense/defenseclaw/issues/1593",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+  ],
+  "cases": [
+    {
+      "name": "single_success",
+      "input": {
+        "assistant": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "call_a",
+              "name": "fictional_note",
+              "input": {}
+            }
+          ]
+        },
+        "results": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "call_a",
+            "content": "Fictional note A."
+          }
+        ],
+        "warning": "Fixture guard notice: review this fictional note."
+      },
+      "methods": {
+        "separate_warning": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_a",
+                  "name": "fictional_note",
+                  "input": {}
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Fixture guard notice: review this fictional note."
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_a",
+                  "content": "Fictional note A."
+                }
+              ]
+            }
+          ],
+          "local_structure": {
+            "status": "invalid",
+            "errors": [
+              "result_message_not_immediate"
+            ]
+          },
+          "warning_retained": true,
+          "results_preserved": true
+        },
+        "drop_warning": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_a",
+                  "name": "fictional_note",
+                  "input": {}
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_a",
+                  "content": "Fictional note A."
+                }
+              ]
+            }
+          ],
+          "local_structure": {
+            "status": "valid",
+            "errors": []
+          },
+          "warning_retained": false,
+          "results_preserved": true
+        },
+        "after_results": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_a",
+                  "name": "fictional_note",
+                  "input": {}
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_a",
+                  "content": "Fictional note A."
+                },
+                {
+                  "type": "text",
+                  "text": "Fixture guard notice: review this fictional note."
+                }
+              ]
+            }
+          ],
+          "local_structure": {
+            "status": "valid",
+            "errors": []
+          },
+          "warning_retained": true,
+          "results_preserved": true
+        }
+      }
+    },
+    {
+      "name": "single_error",
+      "input": {
+        "assistant": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "call_a",
+              "name": "fictional_note",
+              "input": {}
+            }
+          ]
+        },
+        "results": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "call_a",
+            "content": "Fictional lookup unavailable.",
+            "is_error": true
+          }
+        ],
+        "warning": "Fixture guard notice: review this fictional note."
+      },
+      "methods": {
+        "separate_warning": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_a",
+                  "name": "fictional_note",
+                  "input": {}
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Fixture guard notice: review this fictional note."
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_a",
+                  "content": "Fictional lookup unavailable.",
+                  "is_error": true
+                }
+              ]
+            }
+          ],
+          "local_structure": {
+            "status": "invalid",
+            "errors": [
+              "result_message_not_immediate"
+            ]
+          },
+          "warning_retained": true,
+          "results_preserved": true
+        },
+        "drop_warning": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_a",
+                  "name": "fictional_note",
+                  "input": {}
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_a",
+                  "content": "Fictional lookup unavailable.",
+                  "is_error": true
+                }
+              ]
+            }
+          ],
+          "local_structure": {
+            "status": "valid",
+            "errors": []
+          },
+          "warning_retained": false,
+          "results_preserved": true
+        },
+        "after_results": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_a",
+                  "name": "fictional_note",
+                  "input": {}
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_a",
+                  "content": "Fictional lookup unavailable.",
+                  "is_error": true
+                },
+                {
+                  "type": "text",
+                  "text": "Fixture guard notice: review this fictional note."
+                }
+              ]
+            }
+          ],
+          "local_structure": {
+            "status": "valid",
+            "errors": []
+          },
+          "warning_retained": true,
+          "results_preserved": true
+        }
+      }
+    },
+    {
+      "name": "parallel_forward",
+      "input": {
+        "assistant": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "call_a",
+              "name": "fictional_note",
+              "input": {}
+            },
+            {
+              "type": "tool_use",
+              "id": "call_b",
+              "name": "fictional_note",
+              "input": {}
+            }
+          ]
+        },
+        "results": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "call_a",
+            "content": "Fictional note A."
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "call_b",
+            "content": "Fictional note B."
+          }
+        ],
+        "warning": "Fixture guard notice: review this fictional note."
+      },
+      "methods": {
+        "separate_warning": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_a",
+                  "name": "fictional_note",
+                  "input": {}
+                },
+                {
+                  "type": "tool_use",
+                  "id": "call_b",
+                  "name": "fictional_note",
+                  "input": {}
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Fixture guard notice: review this fictional note."
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_a",
+                  "content": "Fictional note A."
+                },
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_b",
+                  "content": "Fictional note B."
+                }
+              ]
+            }
+          ],
+          "local_structure": {
+            "status": "invalid",
+            "errors": [
+              "result_message_not_immediate"
+            ]
+          },
+          "warning_retained": true,
+          "results_preserved": true
+        },
+        "drop_warning": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_a",
+                  "name": "fictional_note",
+                  "input": {}
+                },
+                {
+                  "type": "tool_use",
+                  "id": "call_b",
+                  "name": "fictional_note",
+                  "input": {}
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_a",
+                  "content": "Fictional note A."
+                },
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_b",
+                  "content": "Fictional note B."
+                }
+              ]
+            }
+          ],
+          "local_structure": {
+            "status": "valid",
+            "errors": []
+          },
+          "warning_retained": false,
+          "results_preserved": true
+        },
+        "after_results": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_a",
+                  "name": "fictional_note",
+                  "input": {}
+                },
+                {
+                  "type": "tool_use",
+                  "id": "call_b",
+                  "name": "fictional_note",
+                  "input": {}
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_a",
+                  "content": "Fictional note A."
+                },
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_b",
+                  "content": "Fictional note B."
+                },
+                {
+                  "type": "text",
+                  "text": "Fixture guard notice: review this fictional note."
+                }
+              ]
+            }
+          ],
+          "local_structure": {
+            "status": "valid",
+            "errors": []
+          },
+          "warning_retained": true,
+          "results_preserved": true
+        }
+      }
+    },
+    {
+      "name": "parallel_reverse",
+      "input": {
+        "assistant": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "call_a",
+              "name": "fictional_note",
+              "input": {}
+            },
+            {
+              "type": "tool_use",
+              "id": "call_b",
+              "name": "fictional_note",
+              "input": {}
+            }
+          ]
+        },
+        "results": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "call_b",
+            "content": "Fictional note B."
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "call_a",
+            "content": "Fictional note A."
+          }
+        ],
+        "warning": "Fixture guard notice: review this fictional note."
+      },
+      "methods": {
+        "separate_warning": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_a",
+                  "name": "fictional_note",
+                  "input": {}
+                },
+                {
+                  "type": "tool_use",
+                  "id": "call_b",
+                  "name": "fictional_note",
+                  "input": {}
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Fixture guard notice: review this fictional note."
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_b",
+                  "content": "Fictional note B."
+                },
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_a",
+                  "content": "Fictional note A."
+                }
+              ]
+            }
+          ],
+          "local_structure": {
+            "status": "invalid",
+            "errors": [
+              "result_message_not_immediate"
+            ]
+          },
+          "warning_retained": true,
+          "results_preserved": true
+        },
+        "drop_warning": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_a",
+                  "name": "fictional_note",
+                  "input": {}
+                },
+                {
+                  "type": "tool_use",
+                  "id": "call_b",
+                  "name": "fictional_note",
+                  "input": {}
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_b",
+                  "content": "Fictional note B."
+                },
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_a",
+                  "content": "Fictional note A."
+                }
+              ]
+            }
+          ],
+          "local_structure": {
+            "status": "valid",
+            "errors": []
+          },
+          "warning_retained": false,
+          "results_preserved": true
+        },
+        "after_results": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_a",
+                  "name": "fictional_note",
+                  "input": {}
+                },
+                {
+                  "type": "tool_use",
+                  "id": "call_b",
+                  "name": "fictional_note",
+                  "input": {}
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_b",
+                  "content": "Fictional note B."
+                },
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_a",
+                  "content": "Fictional note A."
+                },
+                {
+                  "type": "text",
+                  "text": "Fixture guard notice: review this fictional note."
+                }
+              ]
+            }
+          ],
+          "local_structure": {
+            "status": "valid",
+            "errors": []
+          },
+          "warning_retained": true,
+          "results_preserved": true
+        }
+      }
+    },
+    {
+      "name": "no_warning",
+      "input": {
+        "assistant": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "call_a",
+              "name": "fictional_note",
+              "input": {}
+            }
+          ]
+        },
+        "results": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "call_a",
+            "content": "Fictional note A."
+          }
+        ],
+        "warning": null
+      },
+      "methods": {
+        "separate_warning": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_a",
+                  "name": "fictional_note",
+                  "input": {}
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_a",
+                  "content": "Fictional note A."
+                }
+              ]
+            }
+          ],
+          "local_structure": {
+            "status": "valid",
+            "errors": []
+          },
+          "warning_retained": null,
+          "results_preserved": true
+        },
+        "drop_warning": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_a",
+                  "name": "fictional_note",
+                  "input": {}
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_a",
+                  "content": "Fictional note A."
+                }
+              ]
+            }
+          ],
+          "local_structure": {
+            "status": "valid",
+            "errors": []
+          },
+          "warning_retained": null,
+          "results_preserved": true
+        },
+        "after_results": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_a",
+                  "name": "fictional_note",
+                  "input": {}
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_a",
+                  "content": "Fictional note A."
+                }
+              ]
+            }
+          ],
+          "local_structure": {
+            "status": "valid",
+            "errors": []
+          },
+          "warning_retained": null,
+          "results_preserved": true
+        }
+      }
+    }
+  ],
+  "summary": {
+    "separate_warning": {
+      "designed_cases": 5,
+      "warning_cases": 4,
+      "local_structure_valid": 1,
+      "warnings_retained": 4,
+      "results_preserved": 5
+    },
+    "drop_warning": {
+      "designed_cases": 5,
+      "warning_cases": 4,
+      "local_structure_valid": 5,
+      "warnings_retained": 0,
+      "results_preserved": 5
+    },
+    "after_results": {
+      "designed_cases": 5,
+      "warning_cases": 4,
+      "local_structure_valid": 5,
+      "warnings_retained": 4,
+      "results_preserved": 5
+    }
+  }
+}
